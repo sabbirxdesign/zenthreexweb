@@ -723,6 +723,20 @@ nav{background:rgba(5,7,14,.82);backdrop-filter:blur(14px) saturate(1.3);-webkit
 .stage-plate .plate-price{color:#5fdcff}
 .plate-index{font-family:"Share Tech Mono",monospace;font-size:.8rem;color:var(--faint);
   border:1px solid var(--line);padding:.22rem .5rem;background:rgba(255,255,255,.03)}
+/* small shop button beside the wheel pack name + price: one tap
+   from spinning a pack to its store page */
+.plate-shop{display:inline-flex;align-items:center;gap:.42rem;align-self:center;flex:none;
+  min-height:36px;padding:.42rem .85rem;background:var(--grad);color:#fff;text-decoration:none;
+  font-family:"Saira Condensed","Rajdhani",sans-serif;font-weight:800;font-style:italic;
+  text-transform:uppercase;letter-spacing:.06em;font-size:1.02rem;line-height:1;white-space:nowrap;
+  clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px));
+  box-shadow:0 10px 24px rgba(0,95,255,.38),inset 0 1px 0 rgba(255,255,255,.4);
+  transition:filter .15s,transform .15s}
+.plate-shop svg{flex:none}
+.plate-shop.free{background:var(--grad-live);box-shadow:0 10px 24px rgba(14,165,115,.36),inset 0 1px 0 rgba(255,255,255,.4)}
+.plate-shop:hover,.plate-shop:focus-visible{filter:brightness(1.16);transform:translateY(-1px)}
+.plate-shop:active{transform:translateY(0) scale(.98)}
+.plate-shop:focus-visible{box-shadow:inset 0 0 0 2px #fff,0 10px 24px rgba(0,95,255,.38)}
 .stage-plate .plate-note{color:var(--muted)}
 .wheel-controls{display:flex;align-items:center;gap:.9rem;justify-content:center}
 .wheel-btn{width:42px;height:42px;flex:none;border-radius:50%;border:1px solid var(--line2);
@@ -808,6 +822,19 @@ footer{border-top-color:var(--line)}
 #livePill,#toast{background:rgba(10,16,30,.94);backdrop-filter:blur(12px);
   border:1px solid var(--line2);color:#fff;box-shadow:0 22px 48px rgba(0,0,0,.5)}
 #livePill button,#toast button{border-color:var(--line2);color:#fff}
+#livePillText{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#livePill button{flex:none}
+#livePill .pill-shop{display:inline-flex;align-items:center;flex:none;min-height:36px;
+  padding:.4rem .85rem;background:var(--grad);color:#fff;text-decoration:none;white-space:nowrap;
+  clip-path:polygon(0 0,calc(100% - 7px) 0,100% 7px,100% 100%,7px 100%,0 calc(100% - 7px));
+  transition:filter .15s}
+#livePill .pill-shop.free{background:var(--grad-live)}
+#livePill .pill-shop:hover,#livePill .pill-shop:focus-visible{filter:brightness(1.16)}
+#livePill .pill-shop:focus-visible{box-shadow:inset 0 0 0 2px #fff}
+@media(max-width:560px){
+  #livePill{gap:.45rem;padding-left:.7rem}
+  #livePill [data-open-library]{display:none}
+}
 #libOverlay{background:rgba(2,4,10,.74);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .lib-win{background:#080d18;border-color:var(--line2);box-shadow:0 36px 90px rgba(0,0,0,.6)}
 .lib-titlebar,.lib-toolbar,.lib-status{background:rgba(255,255,255,.03);border-color:var(--line)}
@@ -947,7 +974,8 @@ footer{border-top-color:var(--line)}
   .stage-plate{flex-wrap:nowrap;gap:.55rem;width:100%}
   .stage-plate .plate-name{font-size:clamp(1.35rem,6.2vw,1.75rem);white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
   .stage-plate .plate-price{font-size:1rem;white-space:nowrap}
-  .plate-index{font-size:.72rem;padding:.18rem .4rem;white-space:nowrap}
+  .plate-index{display:none}
+  .plate-shop{min-height:34px;padding:.38rem .65rem;font-size:.95rem}
   .stage-plate .plate-note{display:none}
 }
 
@@ -994,25 +1022,40 @@ footer{border-top-color:var(--line)}
   font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
 .ns-head b{color:#5fdcff;font-weight:400}
 .ns-list{max-height:min(52dvh,420px);overflow-y:auto;padding:.3rem}
-.ns-item{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:.8rem;
-  align-items:center;width:100%;min-height:60px;padding:.5rem;text-align:left;
-  background:none;border:1px solid transparent;border-radius:6px;
+.ns-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.7rem;
+  align-items:center;padding:.45rem .5rem;
+  border:1px solid transparent;border-radius:6px}
+.ns-main{display:grid;grid-template-columns:58px minmax(0,1fr);gap:.8rem;align-items:center;
+  min-width:0;min-height:56px;padding:0;background:none;border:0;text-align:left;
   color:var(--ink);cursor:pointer;font-family:inherit}
-.ns-item img{width:58px;height:40px;object-fit:cover;border-radius:4px;border:1px solid var(--line)}
+.ns-main img{width:58px;height:40px;object-fit:cover;border-radius:4px;border:1px solid var(--line)}
 .ns-name{display:block;font-family:"Saira Condensed","Rajdhani",sans-serif;font-weight:700;
   font-style:italic;text-transform:uppercase;font-size:1.14rem;line-height:1.05;color:#fff;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ns-meta{display:block;margin-top:.22rem;font-family:"Share Tech Mono",monospace;
   font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ns-side{text-align:right}
+.ns-side{display:flex;flex-direction:column;align-items:flex-end;gap:.38rem}
 .ns-price{display:block;font-family:"Share Tech Mono",monospace;font-size:.92rem;color:#5fdcff}
 .ns-price.free{color:#2fd598}
-.ns-try{display:block;margin-top:.28rem;font-family:"Share Tech Mono",monospace;
-  font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.ns-try{display:block;margin-top:.3rem;font-family:"Share Tech Mono",monospace;
+  font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:#5fdcff}
+/* the store is the obvious action on every search result */
+.ns-shop{display:inline-flex;align-items:center;gap:.35rem;min-height:34px;padding:.38rem .7rem;
+  background:var(--grad);color:#fff;text-decoration:none;white-space:nowrap;
+  font-family:"Saira Condensed","Rajdhani",sans-serif;font-weight:800;font-style:italic;
+  text-transform:uppercase;letter-spacing:.05em;font-size:.98rem;line-height:1;
+  clip-path:polygon(0 0,calc(100% - 7px) 0,100% 7px,100% 100%,7px 100%,0 calc(100% - 7px));
+  box-shadow:0 8px 20px rgba(0,95,255,.36),inset 0 1px 0 rgba(255,255,255,.4);
+  transition:filter .15s,transform .15s}
+.ns-shop svg{flex:none}
+.ns-shop.free{background:var(--grad-live);box-shadow:0 8px 20px rgba(14,165,115,.34),inset 0 1px 0 rgba(255,255,255,.4)}
+.ns-shop:hover,.ns-shop:focus-visible{filter:brightness(1.16);transform:translateY(-1px)}
+.ns-shop:active{transform:translateY(0) scale(.98)}
+.ns-shop:focus-visible{box-shadow:inset 0 0 0 2px #fff,0 8px 20px rgba(0,95,255,.36)}
 .ns-item:hover,.ns-item.active{background:linear-gradient(90deg,rgba(0,102,255,.18),rgba(47,216,255,.05));
   border-color:rgba(47,216,255,.35);box-shadow:inset 3px 0 0 var(--accent2)}
-.ns-item:hover .ns-try,.ns-item.active .ns-try{color:#5fdcff}
+.ns-item:hover .ns-try,.ns-item.active .ns-try{color:#8fe9ff}
 .ns-empty{padding:1.1rem .9rem 1.2rem;color:var(--muted);line-height:1.55}
 .ns-empty b{display:block;margin-bottom:.3rem;font-family:"Saira Condensed","Rajdhani",sans-serif;
   font-weight:700;font-style:italic;text-transform:uppercase;font-size:1.25rem;color:#fff}
@@ -1047,6 +1090,12 @@ footer{border-top-color:var(--line)}
   .nav-search-field kbd{display:none}
   .nav-search-results{left:18px;right:18px;width:auto;top:calc(100% + 68px)}
   .ns-list{max-height:min(56dvh,440px)}
+  .ns-item{gap:.5rem}
+  .ns-main{grid-template-columns:44px minmax(0,1fr);gap:.55rem}
+  .ns-main img{width:44px;height:36px}
+  .ns-name{font-size:1.02rem}
+  .ns-shop{gap:.25rem;padding:.38rem .5rem;font-size:.88rem}
+  .ns-shop svg{display:none}
 }
 @media(max-width:430px){
   nav .nav-in{gap:.45rem}
@@ -1103,6 +1152,7 @@ footer{border-top-color:var(--line)}
         <span class="plate-name" id="plateName">Neon Shadow</span>
         <span class="plate-price" id="platePrice">$2.99</span>
         <span class="plate-index" id="plateIndex">01 / 30</span>
+        <a class="plate-shop" id="plateShop" href="https://zenthreex.gumroad.com/l/neon-shadow-cursor-pack" target="_blank" rel="noopener" aria-label="Buy Neon Shadow on Gumroad for $2.99 (opens in new tab)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1.8 1.8 0 0 1-1.8 1.6H8a1.8 1.8 0 0 1-1.8-1.6L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg><span id="plateShopLabel">Shop &#8599;</span></a>
         <p class="plate-note" id="plateNote">Click the centre button and your mouse becomes it.</p>
       </div>
       <div class="stage" id="heroStage" role="group" aria-label="Cursor pack wheel. Scroll or drag the wheel to browse all 30 packs, then click Try Live to test the selected pack.">
@@ -1352,7 +1402,7 @@ footer{border-top-color:var(--line)}
     </div>
   </div>
 </footer>
-<div id="livePill" role="status"><span class="pdot"></span><span id="livePillText"></span><button type="button" data-open-library>Library</button><button type="button" id="livePillReset">Reset</button></div>
+<div id="livePill" role="status"><span class="pdot"></span><span id="livePillText"></span><a class="pill-shop" id="livePillShop" href="https://zenthreex.gumroad.com" target="_blank" rel="noopener">Get pack &#8599;</a><button type="button" data-open-library>Library</button><button type="button" id="livePillReset">Reset</button></div>
 <div id="toast" role="status" aria-live="polite"><span id="toastText"></span><span class="t-acts" id="toastActs"></span></div>
 
 <div id="libOverlay">
@@ -1789,6 +1839,13 @@ function updateChrome(){
   if(livePack){
     var mode = testingSlug ? "live test" : "installed on this page";
     document.getElementById("livePillText").textContent=livePack.name+" ("+colorwayOf(livePack)+") · "+mode;
+    var pillShop=document.getElementById("livePillShop");
+    pillShop.href=livePack.url;
+    pillShop.textContent=livePack.free?"Get free \u2197":"Get pack \u2197";
+    pillShop.classList.toggle("free",!!livePack.free);
+    pillShop.setAttribute("aria-label",livePack.free
+      ? "Get "+livePack.name+" free on itch.io (opens in new tab)"
+      : "Buy "+livePack.name+" on Gumroad for $"+livePack.price.toFixed(2)+" (opens in new tab)");
     pill.classList.add("show");
     status.textContent = testingSlug
       ? "Testing "+livePack.name+" live"+(installedSlug&&installedSlug!==testingSlug?(" · "+packBySlug(installedSlug).name+" stays installed"):"")+". Move your mouse anywhere on the site."
@@ -1830,9 +1887,9 @@ function testLive(pack, role){
   currentRole = role || "normal";
   applyLive(); closeLibrary();
   showToast(pack.name+" is live. Move your mouse — that is the real pack cursor.",
-    [{label:"Install on this page",primary:true,fn:function(){ openLibrary(); installPack(pack); }},
-     {label:"Try another",fn:function(){ testLive(randomPack(pack.slug)); }},
-     {label:"Reset",fn:function(){ resetCursor(true); }}]);
+    [{label:pack.free?"Get free \u2197":"Get pack \u2197",primary:true,fn:function(){ window.open(pack.url,"_blank","noopener"); }},
+     {label:"Install on this page",fn:function(){ openLibrary(); installPack(pack); }},
+     {label:"Try another",fn:function(){ testLive(randomPack(pack.slug)); }}]);
 }
 function randomPack(excludeSlug){
   var pool=LIBRARY.filter(function(p){ return p.slug!==excludeSlug; });
@@ -2167,6 +2224,13 @@ function previewPack(slug,opts){
   var idx=wheelIndexOf(slug);
   document.getElementById("plateIndex").textContent=
     (idx<9?"0":"")+(idx+1)+" / "+WHEEL_PACKS.length;
+  var plateShop=document.getElementById("plateShop");
+  plateShop.href=pack.url;
+  plateShop.classList.toggle("free",!!pack.free);
+  document.getElementById("plateShopLabel").textContent=pack.free?"Get free \u2197":"Shop \u2197";
+  plateShop.setAttribute("aria-label",pack.free
+    ? "Get "+pack.name+" free on itch.io (opens in new tab)"
+    : "Buy "+pack.name+" on Gumroad for $"+pack.price.toFixed(2)+" (opens in new tab)");
   var isLive=!!livePack && livePack.slug===slug;
   document.getElementById("portalTryMain").textContent=isLive?"Live":"Try Live";
   document.getElementById("portalTrySub").textContent=isLive?"Try another":"Cursor";
@@ -2361,8 +2425,9 @@ setTimeout(function(){
     var img=new Image(); img.src="assets/cursors/"+p.slug+"/normal.webp";
   });
 },1400);
-/* ----- header pack search: type a name or style, pick a pack,
-   the wheel spins to it and it equips live (touch gets the test pad) ----- */
+/* ----- header pack search: type a name or style, then either
+   Get pack jumps straight to that pack's store page, or Try live
+   spins the wheel to it and equips it (touch gets the test pad) ----- */
 (function(){
   var box=document.getElementById("navSearch");
   var input=document.getElementById("navSearchInput");
@@ -2400,15 +2465,23 @@ setTimeout(function(){
       return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
     });
   }
+  var BAG_SVG='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1.8 1.8 0 0 1-1.8 1.6H8a1.8 1.8 0 0 1-1.8-1.6L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg>';
   function itemHTML(p,i){
-    return '<button type="button" class="ns-item" role="option" id="nsItem'+i+'" '+
-      'aria-selected="false" data-slug="'+p.slug+'" '+
-      'aria-label="'+esc(p.name)+', '+p.cats.join(", ")+', '+money(p.price)+'. Test live.">'+
+    var store=p.free?"itch.io":"Gumroad";
+    return '<div class="ns-item" role="option" id="nsItem'+i+'" '+
+      'aria-selected="false" data-slug="'+p.slug+'">'+
+      '<button type="button" class="ns-main" tabindex="-1" '+
+      'aria-label="Test '+esc(p.name)+' live, '+p.cats.join(", ")+', '+money(p.price)+'">'+
       '<img src="assets/'+p.slug+'.jpg" alt="" loading="lazy">'+
       '<span><span class="ns-name">'+esc(p.name)+'</span>'+
-      '<span class="ns-meta">'+p.cats.join(" · ")+' · '+esc(colorwayOf(p))+'</span></span>'+
+      '<span class="ns-meta">'+p.cats.join(" · ")+' · '+esc(colorwayOf(p))+'</span>'+
+      '<span class="ns-try">&#9654; Try live</span></span></button>'+
       '<span class="ns-side"><span class="ns-price'+(p.free?" free":"")+'">'+money(p.price)+'</span>'+
-      '<span class="ns-try">Try live &#8594;</span></span></button>';
+      '<a class="ns-shop'+(p.free?" free":"")+'" href="'+p.url+'" target="_blank" rel="noopener" '+
+      'aria-label="'+(p.free
+        ? "Get "+esc(p.name)+" free on "+store+" (opens in new tab)"
+        : "Buy "+esc(p.name)+" on "+store+" for "+money(p.price)+" (opens in new tab)")+'">'+
+      BAG_SVG+(p.free?"Get free":"Get pack")+' &#8599;</a></span></div>';
   }
   function render(){
     var q=input.value.trim();
@@ -2438,7 +2511,8 @@ setTimeout(function(){
       ? list.length+(list.length===1?" pack":" packs")+" found for "+q
       : "";
     results.querySelectorAll(".ns-item").forEach(function(el,i){
-      el.addEventListener("click",function(){ choose(shown[i]); });
+      el.querySelector(".ns-main").addEventListener("click",function(){ choose(shown[i]); });
+      el.querySelector(".ns-shop").addEventListener("click",function(){ close(true); });
       el.addEventListener("mouseenter",function(){ setActive(i); });
     });
     var foot=document.getElementById("nsFoot");
