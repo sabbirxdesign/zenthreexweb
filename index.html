@@ -737,6 +737,41 @@ nav{background:rgba(5,7,14,.82);backdrop-filter:blur(14px) saturate(1.3);-webkit
 .plate-shop:hover,.plate-shop:focus-visible{filter:brightness(1.16);transform:translateY(-1px)}
 .plate-shop:active{transform:translateY(0) scale(.98)}
 .plate-shop:focus-visible{box-shadow:inset 0 0 0 2px #fff,0 10px 24px rgba(0,95,255,.38)}
+/* copy-live-link controls: one quiet HUD outline everywhere a pack
+   is shown, so Sabbir can grab that pack's ?pack= test URL */
+.copy-live-btn{display:inline-flex;align-items:center;justify-content:center;gap:.42rem;
+  min-height:44px;padding:.45rem .8rem;background:rgba(47,216,255,.06);color:#8fe9ff;
+  border:1px solid rgba(47,216,255,.42);cursor:pointer;white-space:nowrap;
+  font-family:"Saira Condensed","Rajdhani",sans-serif;font-weight:800;font-style:italic;
+  text-transform:uppercase;letter-spacing:.05em;font-size:1rem;line-height:1;
+  clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px));
+  transition:background .15s,color .15s,border-color .15s,transform .15s}
+.copy-live-btn svg{flex:none}
+.copy-live-btn:hover,.copy-live-btn:focus-visible{background:rgba(47,216,255,.16);color:#fff;border-color:rgba(47,216,255,.8)}
+.copy-live-btn:active{transform:scale(.98)}
+.copy-live-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.copy-live-btn.copied{background:var(--grad-live);border-color:transparent;color:#fff}
+.plate-copy{align-self:center;flex:none;min-height:36px;padding:.42rem .7rem;font-size:.98rem}
+.card-acts .card-copy{grid-column:1/-1;min-height:44px}
+.lib-acts .act-copy{grid-column:1/-1;min-height:44px}
+.ns-copy{min-height:34px;padding:.38rem .6rem;font-size:.9rem}
+#livePill .pill-copy{min-height:36px;padding:.4rem .6rem}
+.tp-acts .touch-copy{flex:1}
+@media(max-width:820px){
+  .plate-copy{min-height:44px;padding:.5rem .65rem}
+  .ns-copy{min-height:44px}
+  #livePill .pill-copy{min-height:44px}
+}
+@media(max-width:560px){
+  .plate-copy .copy-label{display:none}
+  .plate-copy{padding:.5rem .55rem}
+}
+/* toast and live pill share the bottom edge: lift the pill clear
+   while the toast is up instead of letting them overlap */
+@media(min-width:821px){
+  #livePill{transition:transform .25s ease}
+  body:has(#toast.show) #livePill{transform:translateY(-84px)}
+}
 .stage-plate .plate-note{color:var(--muted)}
 .wheel-controls{display:flex;align-items:center;gap:.9rem;justify-content:center}
 .wheel-btn{width:42px;height:42px;flex:none;border-radius:50%;border:1px solid var(--line2);
@@ -966,16 +1001,20 @@ footer{border-top-color:var(--line)}
   .hero h1{font-size:clamp(3.3rem,15.8vw,4.1rem)}
   .hero-line{font-size:1.06rem;line-height:1.48;margin:.9rem 0 1rem}
   .hero-proof{padding-top:.75rem}
-  .stage-wrap{gap:.75rem;width:100%}
-  .stage{--stage:min(400px,90vw)}
-  /* one HUD row that never wraps or shoves the wheel down when a
-     long pack name lands; the note repeats the hero line, so it
-     steps aside on phones */
-  .stage-plate{flex-wrap:nowrap;gap:.55rem;width:100%}
-  .stage-plate .plate-name{font-size:clamp(1.35rem,6.2vw,1.75rem);white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
-  .stage-plate .plate-price{font-size:1rem;white-space:nowrap}
+  .stage-wrap{gap:.65rem;width:100%}
+  .stage{--stage:min(362px,89vw)}
+  /* two fixed HUD rows on phones: full pack name + price, then
+     Shop + Live link — fixed rows mean the wheel never shifts
+     while spinning, and no pack name is ever truncated */
+  .hero-inner>*{min-width:0}
+  .stage-plate{flex-wrap:wrap;gap:.45rem .6rem;width:100%;max-width:100%;align-items:center}
+  .stage-plate::after{content:"";order:2;flex-basis:100%;height:0}
+  .stage-plate .plate-name{order:1;flex:0 1 auto;font-size:clamp(1.4rem,6.4vw,1.8rem);white-space:nowrap;min-width:0}
+  .stage-plate .plate-price{order:1;flex:none;font-size:1rem;white-space:nowrap}
   .plate-index{display:none}
-  .plate-shop{min-height:34px;padding:.38rem .65rem;font-size:.95rem}
+  .stage-plate .plate-shop{order:3;flex:none;min-height:44px;padding:.5rem .9rem;font-size:1rem}
+  .stage-plate .plate-copy{order:3;flex:none;min-height:44px;padding:.5rem .85rem}
+  .plate-copy .copy-label{display:inline}
   .stage-plate .plate-note{display:none}
 }
 
@@ -1175,10 +1214,14 @@ img{height:auto}
   .lib-status button{min-height:44px}
   .lib-sheet{padding:10px}
   .installer,.touchpad-wrap{padding:1.1rem;max-height:calc(100dvh - 20px);overflow-y:auto}
-  .touchpad{height:min(300px,40dvh)}
-  .tp-acts{flex-direction:column}
-  .tp-acts .btn{width:100%;min-height:50px}
-  .tp-roles button{min-height:46px;flex:1 1 29%}
+  .touchpad-wrap{padding:1rem}
+  .touchpad-wrap h3{font-size:1.55rem}
+  .touchpad-wrap .sub{margin-bottom:.7rem;font-size:.94rem}
+  .touchpad{height:min(238px,32dvh)}
+  .tp-roles{margin:.7rem 0;gap:.4rem}
+  .tp-acts{flex-direction:column;gap:.5rem}
+  .tp-acts .btn,.tp-acts .touch-copy{width:100%;min-height:47px}
+  .tp-roles button{min-height:43px;flex:1 1 29%}
   /* live pill spans the bottom safely */
   #livePill{left:12px;right:12px;justify-content:space-between}
   #livePill .pill-shop,#livePill button{min-height:44px}
@@ -1340,6 +1383,7 @@ img{height:auto}
         <span class="plate-price" id="platePrice">$2.99</span>
         <span class="plate-index" id="plateIndex">01 / 30</span>
         <a class="plate-shop" id="plateShop" href="https://zenthreex.gumroad.com/l/neon-shadow-cursor-pack" target="_blank" rel="noopener" aria-label="Buy Neon Shadow on Gumroad for $2.99 (opens in new tab)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1.8 1.8 0 0 1-1.8 1.6H8a1.8 1.8 0 0 1-1.8-1.6L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg><span id="plateShopLabel">Shop &#8599;</span></a>
+        <button class="copy-live-btn plate-copy" id="plateCopy" type="button" data-copy-slug="neon-shadow" aria-label="Copy live test link for Neon Shadow" title="Copy live test link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span class="copy-label">Live link</span></button>
         <p class="plate-note" id="plateNote">Click the centre button and your mouse becomes it.</p>
       </div>
       <div class="stage" id="heroStage" role="group" aria-label="Cursor pack wheel. Scroll or drag the wheel to browse all 30 packs, then click Try Live to test the selected pack.">
@@ -1589,7 +1633,7 @@ img{height:auto}
     </div>
   </div>
 </footer>
-<div id="livePill" role="status"><span class="pdot"></span><span id="livePillText"></span><a class="pill-shop" id="livePillShop" href="https://zenthreex.gumroad.com" target="_blank" rel="noopener">Get pack &#8599;</a><button type="button" data-open-library>Library</button><button type="button" id="livePillReset">Reset</button></div>
+<div id="livePill" role="status"><span class="pdot"></span><span id="livePillText"></span><a class="pill-shop" id="livePillShop" href="https://zenthreex.gumroad.com" target="_blank" rel="noopener">Get pack &#8599;</a><button class="copy-live-btn pill-copy" id="livePillCopy" type="button" aria-label="Copy live test link" title="Copy live test link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span class="copy-label">Copy link</span></button><button type="button" data-open-library>Library</button><button type="button" id="livePillReset">Reset</button></div>
 <div id="toast" role="status" aria-live="polite"><span id="toastText"></span><span class="t-acts" id="toastActs"></span></div>
 
 <div id="libOverlay">
@@ -1642,7 +1686,7 @@ img{height:auto}
     <div class="lib-sheet" id="touchSheet">
       <div class="touchpad-wrap">
         <h3 class="display" id="touchTitle">Touch test</h3>
-        <p class="sub">Drag your finger across the mini desktop — the pack cursor follows. Switch roles below to feel the full scheme.</p>
+        <p class="sub"><span id="touchPrice"></span>Drag your finger across the mini desktop — the pack cursor follows. Switch roles below to feel the full scheme.</p>
         <div class="touchpad" id="touchPad">
           <div class="tp-icons" aria-hidden="true"><span>DIR</span><span>CUR</span><span>ZIP</span></div>
           <div id="touchGhost" aria-hidden="true"></div>
@@ -1652,6 +1696,7 @@ img{height:auto}
         <div class="tp-acts">
           <button class="btn" type="button" id="touchInstall">Install on this page</button>
           <a class="btn btn-ghost" id="touchGet" href="#" target="_blank" rel="noopener">Get pack ↗</a>
+          <button class="copy-live-btn touch-copy" id="touchCopy" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span class="copy-label">Copy live test link</span></button>
           <button class="btn btn-ghost" type="button" id="touchBack">Back to library</button>
         </div>
       </div>
@@ -1705,6 +1750,85 @@ var PRODUCTS = [
  {name:"Ledger", slug:"ledger", price:0, free:true, cats:["Minimal"], desc:"Quiet precision for the working day — ultra-minimal monoline cursors for documents, spreadsheets and dark editors.", url:"https://zenthreex.itch.io/ledger-cursor-pack-for-windows"},
  {name:"Mercury", slug:"mercury", price:0, free:true, cats:["Glass","Minimal"], desc:"Liquid metal, alive — molten chrome droplets that flow and merge across every cursor role.", url:"https://zenthreex.itch.io/mercury-liquid-cursor"}
 ];
+/* ----- shareable live-test links: ?pack=<slug> -----
+   Opening one auto-equips that pack (see the boot code at the end).
+   Copy buttons hand Sabbir the public URL to paste on Gumroad,
+   itch.io, Facebook or Pinterest next to each pack. */
+var LIVE_LINK_BASE = "https://sabbirxdesign.github.io/zenthreexweb/?pack=";
+var LINK_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
+function liveLinkFor(pack){ return LIVE_LINK_BASE + pack.slug; }
+function packFromSlug(raw){
+  if(!raw) return null;
+  var slug = String(raw).trim().toLowerCase()
+    .replace(/[\s_]+/g,"-").replace(/-cursor-pack$/,"").replace(/-pack$/,"");
+  var aliases = {"aura-3d":"aura3d","fluent15":"fluent-15-lumina","fluent-15":"fluent-15-lumina",
+    "kami3d":"kami-3d","monolab":"mono-lab","visionglass":"vision-glass","neonshadow":"neon-shadow"};
+  if(aliases[slug]) slug = aliases[slug];
+  for(var i=0;i<PRODUCTS.length;i++) if(PRODUCTS[i].slug===slug) return PRODUCTS[i];
+  return null;
+}
+function packParamFromUrl(){
+  var raw = null;
+  try{ raw = new URLSearchParams(window.location.search).get("pack"); }catch(e){}
+  if(!raw){
+    var m = /(?:^#|&)pack=([^&]+)/.exec(window.location.hash || "");
+    if(m){ try{ raw = decodeURIComponent(m[1]); }catch(e){ raw = m[1]; } }
+  }
+  return {raw:raw, pack:packFromSlug(raw)};
+}
+/* keep the address bar pointing at whatever is equipped, so copying
+   it by hand also gives a working live-test link */
+function syncPackUrl(slug){
+  try{
+    var params = new URLSearchParams(window.location.search);
+    if(slug) params.set("pack", slug); else params.delete("pack");
+    var hash = window.location.hash || "";
+    if(/(?:^#|&)pack=/.test(hash)) hash = "";
+    var qs = params.toString();
+    window.history.replaceState(null, "", window.location.pathname + (qs ? "?" + qs : "") + hash);
+  }catch(e){ /* sandboxed preview: the copy buttons still work */ }
+}
+function copyTextToClipboard(text){
+  if(navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext){
+    return navigator.clipboard.writeText(text);
+  }
+  return new Promise(function(resolve, reject){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly","");
+    ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try{
+      if(document.execCommand("copy")) resolve(); else reject(new Error("copy failed"));
+    }catch(e){ reject(e); }
+    ta.remove();
+  });
+}
+function copyLiveLink(pack, btn){
+  if(!pack) return;
+  var url = liveLinkFor(pack);
+  var label = btn ? (btn.querySelector(".copy-label") || btn) : null;
+  var original = label ? label.textContent : "";
+  copyTextToClipboard(url).then(function(){
+    if(btn){
+      btn.classList.add("copied");
+      if(label) label.textContent = "Link copied \u2713";
+      clearTimeout(btn._copyTimer);
+      btn._copyTimer = setTimeout(function(){
+        btn.classList.remove("copied");
+        if(label) label.textContent = original;
+      }, 2000);
+    }
+  }).catch(function(){
+    showToast("Copy this live test link for " + pack.name + ": " + url);
+  });
+}
+function wireCopyButton(btn, getPack){
+  if(!btn) return;
+  btn.addEventListener("click", function(e){
+    e.stopPropagation();
+    copyLiveLink(typeof getPack === "function" ? getPack() : getPack, btn);
+  });
+}
 var CATS = ["All","Glass","Neon","Minimal","Fantasy","Soft","Gaming"];
 var state = {cat:"All", q:"", sort:"featured"};
 
@@ -1793,9 +1917,11 @@ function makeCard(p, featured, idx){
     '<button class="play-btn" type="button" aria-pressed="false" aria-label="Play animated preview of '+p.name+'">Play preview</button></div>'+
     '<div class="card-body"><h3>'+p.name+'</h3><p>'+p.desc+'</p>'+
     '<div class="card-acts"><button class="test-btn" type="button">Test live</button>'+
-    '<a class="buy" href="'+p.url+'" target="_blank" rel="noopener">'+(p.free?"Get free ↗":"Get pack ↗")+'</a></div></div>';
+    '<a class="buy" href="'+p.url+'" target="_blank" rel="noopener">'+(p.free?"Get free ↗":"Get pack ↗")+'</a>'+
+    '<button class="copy-live-btn card-copy" type="button" aria-label="Copy live test link for '+p.name+'" title="Copy live test link">'+LINK_SVG+'<span class="copy-label">Copy live test link</span></button></div></div>';
   wireMedia(card.querySelector("img"), card.querySelector(".play-btn"));
   card.querySelector(".test-btn").addEventListener("click", function(){ testLive(p); });
+  wireCopyButton(card.querySelector(".card-copy"), p);
   return card;
 }
 var FEATURED_SLUGS=["vision-glass","neon-shadow","bubble"];
@@ -2003,7 +2129,7 @@ function showToast(msg, actions){
   (actions||[]).forEach(function(a){
     var b=document.createElement("button"); b.type="button"; b.textContent=a.label;
     if(a.primary) b.className="t-primary";
-    b.addEventListener("click", function(){ hideToast(); a.fn(); });
+    b.addEventListener("click", function(){ if(!a.keepOpen) hideToast(); a.fn(b); });
     toastActs.appendChild(b);
   });
   var x=document.createElement("button"); x.type="button"; x.textContent="✕"; x.setAttribute("aria-label","Dismiss");
@@ -2045,6 +2171,7 @@ function applyLive(){
     liveCursorEl.className=""; liveCursorEl.innerHTML="";
     document.documentElement.classList.remove("live-cursor");
   }
+  syncPackUrl(livePack ? livePack.slug : null);
   updateChrome();
   if(libOverlay.classList.contains("open")){ renderPlayground(); renderLibrary(true); }
 }
@@ -2072,6 +2199,12 @@ function updateChrome(){
     pillShop.setAttribute("aria-label",livePack.free
       ? "Get "+livePack.name+" free on itch.io (opens in new tab)"
       : "Buy "+livePack.name+" on Gumroad for $"+livePack.price.toFixed(2)+" (opens in new tab)");
+    var pillCopy=document.getElementById("livePillCopy");
+    if(pillCopy){
+      pillCopy.setAttribute("data-copy-slug", livePack.slug);
+      pillCopy.setAttribute("aria-label", "Copy live test link for " + livePack.name);
+      pillCopy.title = "Copy live test link for " + livePack.name;
+    }
     pill.classList.add("show");
     status.textContent = testingSlug
       ? "Testing "+livePack.name+" live"+(installedSlug&&installedSlug!==testingSlug?(" · "+packBySlug(installedSlug).name+" stays installed"):"")+". Move your mouse anywhere on the site."
@@ -2101,6 +2234,9 @@ function resetCursor(announce){
     [{label:"Try another",primary:true,fn:function(){ testLive(randomPack(null)); }}]);
 }
 document.getElementById("livePillReset").addEventListener("click", function(){ resetCursor(true); });
+wireCopyButton(document.getElementById("livePillCopy"), function(){
+  return packBySlug(document.getElementById("livePillCopy").getAttribute("data-copy-slug"));
+});
 document.getElementById("libReset").addEventListener("click", function(){ resetCursor(true); });
 
 function testLive(pack, role){
@@ -2114,6 +2250,7 @@ function testLive(pack, role){
   applyLive(); closeLibrary();
   showToast(pack.name+" is live. Move your mouse — that is the real pack cursor.",
     [{label:pack.free?"Get free \u2197":"Get pack \u2197",primary:true,fn:function(){ window.open(pack.url,"_blank","noopener"); }},
+     {label:"Copy live link",keepOpen:true,fn:function(btn){ copyLiveLink(pack, btn); }},
      {label:"Install on this page",fn:function(){ openLibrary(); installPack(pack); }},
      {label:"Try another",fn:function(){ testLive(randomPack(pack.slug)); }}]);
 }
@@ -2163,6 +2300,7 @@ function installPack(pack){
         sheet.classList.remove("open"); installing=false;
         showToast(pack.name+" installed. Its cursor is now yours across the whole site.",
           [{label:"Try it on the site",primary:true,fn:closeLibrary},
+           {label:"Copy live link",keepOpen:true,fn:function(btn){ copyLiveLink(pack, btn); }},
            {label:"Get it for real Windows ↗",fn:function(){ window.open(pack.url,"_blank","noopener"); }}]);
       }, reduced?120:520);
     }
@@ -2255,11 +2393,13 @@ function renderLibrary(keepScroll){
         '<button type="button" class="act-test">'+(isTesting?"Testing…":"Test live")+'</button>'+
         '<button type="button" class="act-install" '+(isInstalled&&!isTesting?"disabled":"")+'>'+(isInstalled&&!isTesting?"Installed":"Install here")+'</button>'+
         '<a class="act-get" href="'+p.url+'" target="_blank" rel="noopener">'+(p.free?"Get free on itch.io ↗":"Get on Gumroad ↗")+'</a>'+
+        '<button type="button" class="copy-live-btn act-copy" aria-label="Copy live test link for '+p.name+'" title="Copy live test link">'+LINK_SVG+'<span class="copy-label">Copy live test link</span></button>'+
       '</div></div>';
     var img=tile.querySelector("img");
     if(img) wireMedia(img,null);
     tile.querySelector(".act-test").addEventListener("click", function(){ testLive(p); });
     tile.querySelector(".act-install").addEventListener("click", function(){ installPack(p); });
+    wireCopyButton(tile.querySelector(".act-copy"), p);
     libGrid.appendChild(tile);
   });
   if(keepScroll) libGridWrap.scrollTop=scroll;
@@ -2344,7 +2484,7 @@ if(finePointer){
 }
 
 /* ----- mobile touch test pad ----- */
-var touchPack=null, touchRole="normal";
+var touchPack=null, touchRole="normal", touchReturnToHero=false;
 var touchSheet=document.getElementById("touchSheet"), touchPad=document.getElementById("touchPad"), touchGhost=document.getElementById("touchGhost");
 function renderTouchGhost(){
   if(!touchPack) return;
@@ -2356,10 +2496,18 @@ function renderTouchGhost(){
     b.setAttribute("aria-pressed", b.getAttribute("data-role")===touchRole?"true":"false");
   });
 }
-function openTouchPad(pack){
+function openTouchPad(pack, opts){
   if(!libOverlay.classList.contains("open")) openLibrary();
   touchPack=pack; touchRole="normal";
+  touchReturnToHero = !!(opts && opts.returnToHero);
+  document.getElementById("touchBack").textContent = touchReturnToHero ? "Back to the wheel" : "Back to library";
+  selectedSlug=pack.slug;
+  syncPackUrl(pack.slug);
   document.getElementById("touchTitle").textContent="Touch test: "+pack.name+" ("+colorwayOf(pack)+")";
+  document.getElementById("touchPrice").textContent = (pack.free ? "Free pack. " : money(pack.price) + " on Gumroad. ");
+  var touchCopy=document.getElementById("touchCopy");
+  touchCopy.setAttribute("aria-label", "Copy live test link for " + pack.name);
+  touchCopy.title = "Copy live test link for " + pack.name;
   var get=document.getElementById("touchGet");
   get.href=pack.url; get.textContent=pack.free ? "Get free on itch.io ↗" : "Get on Gumroad ↗";
   touchGhost.style.left="0"; touchGhost.style.top="0";
@@ -2390,7 +2538,11 @@ touchPad.addEventListener("pointerdown", function(e){ padDown=true; touchPad.set
 touchPad.addEventListener("pointermove", function(e){ if(padDown) moveGhost(e); });
 touchPad.addEventListener("pointerup", function(){ padDown=false; });
 touchPad.addEventListener("pointercancel", function(){ padDown=false; });
-document.getElementById("touchBack").addEventListener("click", function(){ touchSheet.classList.remove("open"); });
+document.getElementById("touchBack").addEventListener("click", function(){
+  touchSheet.classList.remove("open");
+  if(touchReturnToHero){ touchReturnToHero=false; closeLibrary(); }
+});
+wireCopyButton(document.getElementById("touchCopy"), function(){ return touchPack; });
 document.getElementById("touchInstall").addEventListener("click", function(){
   if(!touchPack) return;
   touchSheet.classList.remove("open");
@@ -2466,6 +2618,9 @@ function syncSatMedia(slug){
   },160);
 }
 
+wireCopyButton(document.getElementById("plateCopy"), function(){
+  return packBySlug(document.getElementById("plateCopy").getAttribute("data-copy-slug"));
+});
 var plateEls={
   name:document.getElementById("plateName"), price:document.getElementById("platePrice"),
   index:document.getElementById("plateIndex"), shop:document.getElementById("plateShop"),
@@ -2506,6 +2661,12 @@ function previewPack(slug,opts){
     plateEls.shop.setAttribute("aria-label",pack.free
       ? "Get "+pack.name+" free on itch.io (opens in new tab)"
       : "Buy "+pack.name+" on Gumroad for $"+pack.price.toFixed(2)+" (opens in new tab)");
+    var plateCopy=document.getElementById("plateCopy");
+    if(plateCopy){
+      plateCopy.setAttribute("data-copy-slug", pack.slug);
+      plateCopy.setAttribute("aria-label", "Copy live test link for " + pack.name);
+      plateCopy.title = "Copy live test link for " + pack.name;
+    }
     plateEls.tryMain.textContent=isLive?"Live":"Try Live";
     plateEls.trySub.textContent=isLive?"Try another":"Cursor";
     plateEls.portal.classList.toggle("is-live",isLive);
@@ -2762,7 +2923,8 @@ if(!reduced && finePointer){
       'aria-label="'+(p.free
         ? "Get "+esc(p.name)+" free on "+store+" (opens in new tab)"
         : "Buy "+esc(p.name)+" on "+store+" for "+money(p.price)+" (opens in new tab)")+'">'+
-      BAG_SVG+(p.free?"Get free":"Get pack")+' &#8599;</a></span></div>';
+      BAG_SVG+(p.free?"Get free":"Get pack")+' &#8599;</a>'+
+      '<button type="button" class="copy-live-btn ns-copy" aria-label="Copy live test link for '+esc(p.name)+'" title="Copy live test link">'+LINK_SVG+'<span class="copy-label">Copy live link</span></button></span></div>';
   }
   function render(){
     var q=input.value.trim();
@@ -2794,6 +2956,7 @@ if(!reduced && finePointer){
     results.querySelectorAll(".ns-item").forEach(function(el,i){
       el.querySelector(".ns-main").addEventListener("click",function(){ choose(shown[i]); });
       el.querySelector(".ns-shop").addEventListener("click",function(){ close(true); });
+      wireCopyButton(el.querySelector(".ns-copy"), shown[i]);
       el.addEventListener("mouseenter",function(){ setActive(i); });
     });
     var foot=document.getElementById("nsFoot");
@@ -3014,6 +3177,32 @@ if(!reduced && finePointer){
 previewPack(heroPreviewSlug);
 
 updateChrome();
+
+/* ----- live-test deep link: ?pack=ronin (or #pack=ronin) -----
+   Spin the wheel to that pack and equip it immediately, so a link
+   pasted beside the pack on Gumroad/itch.io/Facebook/Pinterest
+   lands the visitor already wearing the cursor. An unknown slug
+   is ignored and the normal homepage shows. */
+function equipFromUrl(){
+  var found = packParamFromUrl();
+  if(!found.raw) return false;
+  if(!found.pack){ syncPackUrl(null); return false; }
+  var pack = found.pack;
+  heroUserTouched = true;
+  holdAutoTurn(8000);
+  previewPack(pack.slug);
+  window.scrollTo(0, 0);
+  if(finePointer){
+    testLive(pack);
+  }else{
+    openTouchPad(pack, {returnToHero:true});
+  }
+  return true;
+}
+equipFromUrl();
+window.addEventListener("hashchange", function(){
+  if(/(?:^#|&)pack=/.test(window.location.hash || "")) equipFromUrl();
+});
 
 })();
 </script>
